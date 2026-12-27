@@ -36,4 +36,4 @@ system.runInterval(() => {
       }
     }
   }
-}, 10);a
+}, 10);
