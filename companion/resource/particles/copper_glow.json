@@ -28,7 +28,7 @@
           "texture_width": 128,
           "texture_height": 128,
           "flipbook": {
-            "base_UV": [56, 16],
+            "base_UV": [0, 24],
             "size_UV": [8, 8],
             "step_UV": [8, 0],
             "frames_per_second": 1,
