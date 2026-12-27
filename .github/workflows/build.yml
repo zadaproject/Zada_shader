@@ -10,7 +10,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Unzip source
-        run: unzip -o *.zip
+        run: unzip -o *.zip||true
       - name: Build
         run: 
           cd newb-x-mcbe-main
