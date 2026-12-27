@@ -1,0 +1,25 @@
+name: Build Companion
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack mcaddon
+        run: |
+          cd companion/behavior
+          zip -r ../../ZadaUltraCompanion_BP.mcpack .
+          cd ../resource
+          zip -r ../../ZadaUltraCompanion_RP.mcpack .
+          cd ../..
+          zip ZadaUltraCompanion.mcaddon ZadaUltraCompanion_BP.mcpack ZadaUltraCompanion_RP.mcpack
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZadaUltraCompanion
+          path: ZadaUltraCompanion.mcaddon
