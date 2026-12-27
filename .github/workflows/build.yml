@@ -12,7 +12,7 @@ jobs:
       - name: Unzip source
         run: unzip -o *.zip||true
       - name: Build
-        run: 
+        run: |
           cd newb-x-mcbe-main
           pip install -r requirements.txt
           chmod +x build.sh
