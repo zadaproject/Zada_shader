@@ -1,0 +1,26 @@
+name: Build Shader
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Unzip source
+        run: unzip -o "*.zip"
+      - name: Build
+        run: |
+          cd newb-x-mcbe-main
+          pip install -r requirements.txt
+          chmod +x build.sh
+          ./build.sh setup
+          ./build.sh pack
+          ls -R build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZADA-ULTRA-mcpack
+          path: newb-x-mcbe-main/build/**
+         
