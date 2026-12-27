@@ -16,8 +16,8 @@ jobs:
           cd newb-x-mcbe-main
                     sed -i 's/NL_SATURATION 1.18/NL_SATURATION 1.05/' src/newb/config.h
           sed -i 's/NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)/NL_NOON_SUNLIGHT_COL   vec3(1.0,0.95,0.88)/' src/newb/config.h
-          sed -i 's/NL_SHADOW_INTENSITY     0.78/NL_SHADOW_INTENSITY     0.55/' src/newb/config.h
-          sed -i 's/#define NL_MIN_LIGHTING_BOOST.*/#define NL_MIN_LIGHTING_BOOST   1.2/' src/newb/config.h
+          sed -i 's/NL_SHADOW_INTENSITY     0.78/NL_SHADOW_INTENSITY     1.0/' src/newb/config.h
+          sed -i 's/#define NL_MIN_LIGHTING_BOOST.*/#define NL_MIN_LIGHTING_BOOST   1.0/' src/newb/config.h
           pip install -r requirements.txt
           chmod +x build.sh
           ./build.sh setup
